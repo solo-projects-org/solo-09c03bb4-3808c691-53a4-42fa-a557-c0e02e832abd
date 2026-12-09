@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupyter IOPub 录包回放</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <h1>Jupyter IOPub 录包回放</h1>
+    <div class="toolbar">
+      <label class="btn">
+        打开录包文件…
+        <input type="file" id="fileInput" accept=".json,application/json" hidden>
+      </label>
+      <button id="btnSample" type="button">加载示例</button>
+      <button id="btnSampleTrunc" type="button">加载截断示例</button>
+      <button id="btnSampleLarge" type="button">加载大型示例</button>
+      <button id="btnCheck" type="button" disabled>逐字节/整块一致性自检</button>
+    </div>
+  </div>
+  <div id="status" class="status">未加载录包。可打开本地 JSON 录包，或加载内置示例（也可以把文件拖进页面）。</div>
+  <div id="banner" class="banner" hidden></div>
+  <div id="checkBanner" class="banner" hidden></div>
+</header>
+
+<div class="controls">
+  <button id="btnFollow" type="button" title="切回最新位置并继续跟随新消息">回到最新</button>
+  <span id="followState" class="follow-state">跟随最新</span>
+  <input id="pos" type="range" min="0" max="0" value="0" step="1">
+  <input id="posNum" type="number" min="0" max="0" value="0" step="1">
+  <span id="posLabel" class="pos-label">位置 0 / 0</span>
+</div>
+
+<main>
+  <section id="outputs" class="outputs">
+    <div class="placeholder">加载录包后，这里按单元执行分组展示各位置仍可见的 text/plain 输出。</div>
+  </section>
+  <aside id="msgpanel">
+    <div class="msgpanel-head">消息列表（点击任意一行跳转到该序号）</div>
+    <div id="msglist" class="msglist"><div id="msginner"></div></div>
+  </aside>
+</main>
+
+<footer>
+  <span>回放语义：</span>
+  按 <code>parent_header.msg_id</code> 区分单元执行；只回放 <code>text/plain</code>；
+  <code>display_data</code> 新增输出；<code>update_display_data</code> 更新所有仍可见的同 <code>display_id</code> 输出；
+  <code>clear_output</code> 立即清屏，<code>wait=true</code> 时等该次执行新增输出才清旧内容；
+  其余消息只占序号。逐字节读与整块读在各位置的画面一致（可用自检验证）。
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
